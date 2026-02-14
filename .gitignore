@@ -1,0 +1,60 @@
+# -----------------------
+# Python cache files
+# -----------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# -----------------------
+# Virtual environment
+# -----------------------
+venv/
+env/
+.venv/
+
+# -----------------------
+# Environment variables
+# -----------------------
+.env
+.env.*
+
+# -----------------------
+# RQ / Redis temp files (if any local dumps)
+# -----------------------
+dump.rdb
+
+# -----------------------
+# Logs
+# -----------------------
+*.log
+logs/
+
+# -----------------------
+# IDE files
+# -----------------------
+.vscode/
+.idea/
+
+# -----------------------
+# OS files
+# -----------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------
+# Coverage / Testing
+# -----------------------
+.coverage
+htmlcov/
+
+# -----------------------
+# Build / dist
+# -----------------------
+build/
+dist/
+*.egg-info/
+
+# -----------------------
+# Docker
+# -----------------------
+docker-compose.override.yml
