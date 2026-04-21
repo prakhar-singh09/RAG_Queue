@@ -1,8 +1,8 @@
-from redis import Redis
+import valkey
 from rq import Queue
 
-queue  = Queue(connection=Redis(
+queue = Queue(connection=valkey.Valkey(
     host="localhost",
-    port="6379"
+    port=6379
 ))
 
