@@ -58,3 +58,8 @@ dist/
 # Docker
 # -----------------------
 docker-compose.override.yml
+
+
+# remove content of inside of uploads folder
+uploads/*
+!uploads/.gitkeep

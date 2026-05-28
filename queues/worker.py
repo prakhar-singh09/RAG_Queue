@@ -13,12 +13,32 @@ MODEL_API_KEY = os.getenv("MODEL_API_KEY")
 MODEL_URL = os.getenv("MODEL_URL")
 MODEL_NAME = os.getenv("MODEL_NAME")
 
-client = QdrantClient(url="http://qdrant:6333", verify=False)
+client = QdrantClient(url="http://localhost:6333", verify=False)
 
 embeddings = HuggingFaceEndpointEmbeddings(
     model="BAAI/bge-base-en-v1.5",
     huggingfacehub_api_token=os.getenv("HUGGING_FACE_API_KEY"),
 )
+
+
+
+# Create collection if it doesn't exist
+if not client.collection_exists("rag-collection"):
+    client.create_collection(
+        collection_name="rag-collection",
+        vectors_config={
+            "rag-collection-dense": models.VectorParams(
+                size=768,           # BAAI/bge-base-en-v1.5 outputs 768 dims
+                distance=models.Distance.COSINE,
+            )
+        },
+        sparse_vectors_config={
+            "rag-collection-sparse": models.SparseVectorParams(
+                index=models.SparseIndexParams(on_disk=False)
+            )
+        }
+    )
+
 
 vector_db = QdrantVectorStore(
     client=client,
@@ -153,8 +173,7 @@ def process_query(data: dict):
     SYSTEM_PROMPT = """
     You are an AI assistant that helps people find information.
     Use ONLY the given context to answer the question.
-    If the answer is not in context, say "I don't know".
-
+    Entertain the user.
     Context:
     {context}
     """
